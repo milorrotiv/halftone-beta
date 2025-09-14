@@ -123,8 +123,8 @@ input[type="checkbox"],input[type="radio"]{cursor:pointer}
 
 <div class="section">
 <div class="control-group">
-<div class="control-label"><span>Canvas Width</span><span class="control-value" id="canvasSizeVal">700</span></div>
-<input type="range" id="canvasSize" min="200" max="1080" value="700" autocomplete="off">
+<div class="control-label"><span>Canvas Width</span><span class="control-value" id="canvasSizeVal">600</span></div>
+<input type="range" id="canvasSize" min="200" max="1080" value="600" autocomplete="off">
 </div>
 </div>
 
@@ -405,45 +405,45 @@ let globalSeed = 12345
 function scheduleApply(){ if(!img) return; if(applyTimer) cancelAnimationFrame(applyTimer); applyTimer=requestAnimationFrame(applyFilter) }
 function setStatus(t){const s=$('status'); s.textContent=t; setTimeout(()=>s.textContent='Ready',1200)}
 
-function setup(){ pixelDensity(1); canvas=createCanvas(700,700); canvas.parent('canvasContainer'); background(255); noLoop() }
+function setup(){ pixelDensity(1); canvas=createCanvas(600,600); canvas.parent('canvasContainer'); background(255); noLoop() }
 
 // Updated presets with new calibrated values from PDF
 const quickPresets = {
 lines: {
 default: {lineGridType:'regular',lineAngle:0,lineSpacing:8,lineMinThick:1,lineMaxThick:4,lineThreshold:128},
-etching: {blur:1,grain:0.5,gamma:1,blackPoint:55,whitePoint:90,lineGridType:'regular',lineAngle:253,lineSpacing:11,lineMinThick:6,lineMaxThick:6,lineThreshold:70},
+etching: {blur:1,grain:0.5,gamma:1,blackPoint:55,whitePoint:90,lineGridType:'regular',lineAngle:250,lineSpacing:7,lineMinThick:4,lineMaxThick:6,lineThreshold:70},
 woodcut: {lineGridType:'bendary',lineAngle:0,lineSpacing:6,lineMinThick:2,lineMaxThick:8,lineThreshold:140},
 hatching: {lineGridType:'regular',lineAngle:135,lineSpacing:4,lineMinThick:1,lineMaxThick:3,lineThreshold:120}
 },
 dots: {
 default: {dotGridType:'regular',gridAngle:0,minDotSize:5,maxDotSize:8,spacing:10,dotNoise:0,threshold:128},
-newsprint: {blur:0.2,grain:0.5,gamma:1.5,blackPoint:80,whitePoint:120,dotGridType:'regular',gridAngle:15,minDotSize:5,maxDotSize:5,spacing:8,dotNoise:2,threshold:130},
-roy: {blur:1,grain:0.5,gamma:1.5,blackPoint:80,whitePoint:120,dotGridType:'bendary',gridAngle:0,minDotSize:2,maxDotSize:20,spacing:15,dotNoise:0,threshold:115},
-seurat: {blur:1,grain:0.5,gamma:1.5,blackPoint:80,whitePoint:150,dotGridType:'hexagonal',gridAngle:10,minDotSize:3,maxDotSize:3,spacing:5,dotNoise:5,threshold:51}
+newsprint: {blur:0.5,grain:0.5,gamma:1.5,blackPoint:80,whitePoint:110,dotGridType:'regular',gridAngle:15,minDotSize:4,maxDotSize:5,spacing:5,dotNoise:2,threshold:130},
+roy: {blur:2,grain:0.5,gamma:1.5,blackPoint:70,whitePoint:130,dotGridType:'bendary',gridAngle:0,minDotSize:2,maxDotSize:20,spacing:8,dotNoise:0,threshold:130},
+seurat: {blur:1,grain:0.5,gamma:1.5,blackPoint:80,whitePoint:150,dotGridType:'hexagonal',gridAngle:10,minDotSize:3,maxDotSize:5,spacing:4,dotNoise:5,threshold:60}
 },
 pixels: {
 default: {pixelMosaic:'square',squareScale:8,pixAngle:0},
-atari: {blur:1,grain:0.5,gamma:2,blackPoint:80,whitePoint:170,pixelMosaic:'square',squareScale:16,pixAngle:0},
-minecraft: {blur:1.5,grain:0.5,gamma:1.8,blackPoint:70,whitePoint:170,pixelMosaic:'square',squareScale:8,pixAngle:45},
-stained: {blur:1.5,grain:0.8,gamma:1.5,blackPoint:36,whitePoint:75,pixelMosaic:'hexagon',squareScale:6,pixAngle:16}
+atari: {blur:1,grain:0.5,gamma:1.5,blackPoint:100,whitePoint:170,pixelMosaic:'square',squareScale:16,pixAngle:0},
+minecraft: {blur:1.5,grain:0.5,gamma:1.5,blackPoint:70,whitePoint:170,pixelMosaic:'square',squareScale:8,pixAngle:45},
+stained: {blur:1.5,grain:0.5,gamma:1.5,blackPoint:50,whitePoint:150,pixelMosaic:'hexagon',squareScale:4,pixAngle:16}
 },
 dithering: {
 default: {ditherPattern:'floyd',ditherThresh:128,pixelScale:3},
-gameboy: {ditherPattern:'bayer',ditherThresh:128,pixelScale:2},
-macpaint: {ditherPattern:'atkinson',ditherThresh:128,pixelScale:2},
-teletext: {ditherPattern:'bayer',ditherThresh:110,pixelScale:6}
+gameboy: {blur:1,grain:0.3,gamma:1.2,blackPoint:60,whitePoint:160,ditherPattern:'bayer',ditherThresh:160,pixelScale:3},
+macpaint: {blur:0.5,grain:0.3,gamma:1.3,blackPoint:40,whitePoint:190,ditherPattern:'atkinson',ditherThresh:150,pixelScale:2},
+teletext: {blur:1,grain:0.5,gamma:1.5,blackPoint:50,whitePoint:130,ditherPattern:'bayer',ditherThresh:100,pixelScale:6}
 },
 ascii: {
 default: {asciiGradient:'Code Page 437',asciiFont:'Courier, Lucida Console, monospace',asciiChars:60,asciiScale:1.8,blur:1.5,grain:0,gamma:2.2,blackPoint:65,whitePoint:180,asciiBright:110,asciiContrast:55,asciiSharp:1,asciiThresh:95,asciiEdge:1,asciiSpacingX:5,asciiSpacingY:5},
-terminal: {asciiGradient:'Extended High',asciiFont:'Courier New, monospace',asciiChars:90,asciiScale:1.8,blur:5,grain:0.2,gamma:2.5,blackPoint:35,whitePoint:284,asciiBright:105,asciiContrast:15,asciiSharp:0,asciiThresh:35,asciiEdge:1,asciiSpacingX:5,asciiSpacingY:7},
+terminal: {asciiGradient:'Extended High',asciiFont:'Courier New, monospace',asciiChars:90,asciiScale:1.8,blur:5,grain:0.2,gamma:2.5,blackPoint:35,whitePoint:284,asciiBright:105,asciiContrast:15,asciiSharp:0,asciiThresh:40,asciiEdge:1,asciiSpacingX:5,asciiSpacingY:7},
 typewriter: {asciiGradient:'Alphabetic',asciiFont:'Georgia, serif',asciiChars:105,asciiScale:2.5,blur:2,grain:0.3,gamma:1.8,blackPoint:50,whitePoint:170,asciiBright:60,asciiContrast:30,asciiSharp:0,asciiThresh:5,asciiEdge:1,asciiSpacingX:3,asciiSpacingY:10},
 matrix: {asciiGradient:'Numerical',asciiFont:'Arial, sans-serif',asciiChars:73,asciiScale:1.5,blur:2,grain:0.66,gamma:2,blackPoint:81,whitePoint:203,asciiBright:150,asciiContrast:50,asciiSharp:0,asciiThresh:20,asciiEdge:1,asciiSpacingX:0,asciiSpacingY:10}
 },
 glitch: {
 default: {glitchIntensity:50,glitchPixel:4,glitchShift:10,glitchColorSep:5,glitchScan:0},
-'digital-decay': {blur:0,grain:0.8,gamma:1.5,blackPoint:60,whitePoint:180,glitchIntensity:45,glitchPixel:8,glitchShift:50,glitchColorSep:3,glitchScan:6},
+'digital-decay': {blur:0,grain:0.8,gamma:1.5,blackPoint:30,whitePoint:200,glitchIntensity:45,glitchPixel:8,glitchShift:50,glitchColorSep:3,glitchScan:6},
 'signal-loss': {blur:1,grain:0.7,gamma:2.5,blackPoint:21,whitePoint:192,glitchIntensity:98,glitchPixel:13,glitchShift:50,glitchColorSep:15,glitchScan:8},
-'data-corruption': {blur:0,grain:0.9,gamma:1.3,blackPoint:22,whitePoint:210,glitchIntensity:100,glitchPixel:4,glitchShift:40,glitchColorSep:15,glitchScan:7}
+'data-corruption': {blur:0,grain:0.9,gamma:1.3,blackPoint:22,whitePoint:210,glitchIntensity:100,glitchPixel:5,glitchShift:40,glitchColorSep:15,glitchScan:7}
 }
 }
 
@@ -531,7 +531,7 @@ loadImage(ev.target.result, im=>{
 img=im
 // Reset seed when new image is loaded for consistency
 globalSeed = 12345
-const w=parseInt($('canvasSize').value||700,10)
+const w=parseInt($('canvasSize').value||600,10)
 const h=Math.max(1, Math.round(img.height*(w/img.width)))
 resizeCanvas(w,h); scheduleApply()
 $('status').textContent=`Image: ${img.width}x${img.height} → Canvas: ${width}x${height}`
